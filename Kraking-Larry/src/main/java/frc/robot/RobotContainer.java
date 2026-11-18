@@ -35,15 +35,13 @@ import frc.robot.subsystems.intake.intakePivot.IntakePivotIOTalonFX;
 import frc.robot.subsystems.intake.intakeRoller.IntakeRollerIO;
 import frc.robot.subsystems.intake.intakeRoller.IntakeRollerIOSim;
 import frc.robot.subsystems.intake.intakeRoller.IntakeRollerIOTalonFX;
-import frc.robot.subsystems.shooter.shooterFeeder.ShooterFeeder;
+import frc.robot.subsystems.shooter.Shooter;
 import frc.robot.subsystems.shooter.shooterFeeder.ShooterFeederIO;
 import frc.robot.subsystems.shooter.shooterFeeder.ShooterFeederIOSim;
 import frc.robot.subsystems.shooter.shooterFeeder.ShooterFeederIOTalonFX;
-import frc.robot.subsystems.shooter.shooterFlywheel.ShooterFlywheel;
 import frc.robot.subsystems.shooter.shooterFlywheel.ShooterFlywheelIO;
 import frc.robot.subsystems.shooter.shooterFlywheel.ShooterFlywheelIOSim;
 import frc.robot.subsystems.shooter.shooterFlywheel.ShooterFlywheelIOTalonFX;
-import frc.robot.subsystems.shooter.shooterPivot.ShooterPivot;
 import frc.robot.subsystems.shooter.shooterPivot.ShooterPivotIO;
 import frc.robot.subsystems.shooter.shooterPivot.ShooterPivotIOSim;
 import frc.robot.subsystems.shooter.shooterPivot.ShooterPivotIOTalonFx;
@@ -65,9 +63,7 @@ public class RobotContainer {
   private final Drive drive;
   private final Conveyor conveyor;
   private final Intake intake;
-  private final ShooterFeeder shooterFeeder;
-  private final ShooterPivot shooterPivot;
-  private final ShooterFlywheel shooterFlywheel;
+  private final Shooter shooter;
   private final Vision vision;
 
   // Controller
@@ -112,9 +108,7 @@ public class RobotContainer {
         // other subsystems
         conveyor = new Conveyor(new ConveyorIOTalonFX());
         intake = new Intake(new IntakeRollerIOTalonFX(), new IntakePivotIOTalonFX());
-        shooterFeeder = new ShooterFeeder(new ShooterFeederIOTalonFX());
-        shooterPivot = new ShooterPivot(new ShooterPivotIOTalonFx());
-        shooterFlywheel = new ShooterFlywheel(new ShooterFlywheelIOTalonFX());
+        shooter = new Shooter(new ShooterFeederIOTalonFX(), new ShooterFlywheelIOTalonFX(), new ShooterPivotIOTalonFx());
         vision =
             new Vision(
                 drive::addVisionMeasurement,
@@ -136,10 +130,7 @@ public class RobotContainer {
         // other subsystems
         conveyor = new Conveyor(new ConveyorIOSim());
         intake = new Intake(new IntakeRollerIOSim(), new IntakePivotIOSim());
-        shooterFeeder = new ShooterFeeder(new ShooterFeederIOSim());
-        shooterPivot = new ShooterPivot(new ShooterPivotIOSim());
-        shooterFlywheel = new ShooterFlywheel(new ShooterFlywheelIOSim());
-
+        shooter = new Shooter(new ShooterFeederIOSim(), new ShooterFlywheelIOSim(), new ShooterPivotIOSim());
         vision =
             new Vision(
                 drive::addVisionMeasurement,
@@ -163,10 +154,7 @@ public class RobotContainer {
         // other subsystems
         conveyor = new Conveyor(new ConveyorIO() {});
         intake = new Intake(new IntakeRollerIO() {}, new IntakePivotIO() {});
-        shooterFeeder = new ShooterFeeder(new ShooterFeederIO() {});
-        shooterPivot = new ShooterPivot(new ShooterPivotIO() {});
-        shooterFlywheel = new ShooterFlywheel(new ShooterFlywheelIO() {});
-
+        shooter = new Shooter(new ShooterFeederIO() {}, new ShooterFlywheelIO() {}, new ShooterPivotIO() {});
         vision = new Vision(drive::addVisionMeasurement, new VisionIO() {}, new VisionIO() {});
 
         break;
