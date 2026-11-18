@@ -19,7 +19,6 @@ import edu.wpi.first.units.measure.Current;
 import edu.wpi.first.units.measure.Voltage;
 import frc.robot.Configs.IntakeConfigs.IntakePivotConfig;
 import frc.robot.generated.TunerConstants;
-import frc.robot.subsystems.intake.intakePivot.IntakePivotConstants;
 
 public class IntakePivotIOTalonFX implements IntakePivotIO {
   private final TalonFX intakeLeaderMotor =
@@ -40,12 +39,15 @@ public class IntakePivotIOTalonFX implements IntakePivotIO {
   private final Debouncer connectedDebounce = new Debouncer(0.5, Debouncer.DebounceType.kFalling);
 
   public IntakePivotIOTalonFX() {
-    tryUntilOk(5, () -> intakeLeaderMotor.getConfigurator().apply(IntakePivotConfig.pivotConfig, 0.25));
+    tryUntilOk(
+        5, () -> intakeLeaderMotor.getConfigurator().apply(IntakePivotConfig.pivotConfig, 0.25));
     tryUntilOk(
         5, () -> intakeFollowerMotor.getConfigurator().apply(IntakePivotConfig.pivotConfig, 0.25));
     tryUntilOk(
         5,
-        () -> intakeLeaderMotor.setPosition(IntakePivotConstants.PIVOT_STOW_ANGLE.getRotations(), 0.25));
+        () ->
+            intakeLeaderMotor.setPosition(
+                IntakePivotConstants.PIVOT_STOW_ANGLE.getRotations(), 0.25));
     intakeFollowerMotor.setControl(followerRequest);
 
     BaseStatusSignal.setUpdateFrequencyForAll(50.0, position, velocity, appliedVolts, current);
@@ -80,4 +82,3 @@ public class IntakePivotIOTalonFX implements IntakePivotIO {
             .withFeedForward(IntakePivotConstants.kFF * IntakePivotConstants.kNominalVoltage));
   }
 }
-
