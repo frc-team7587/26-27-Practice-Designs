@@ -11,11 +11,20 @@ import com.ctre.phoenix6.StatusCode;
 import java.util.function.Supplier;
 
 public class PhoenixUtil {
-  /** Attempts to run the command until no error is produced. */
-  public static void tryUntilOk(int maxAttempts, Supplier<StatusCode> command) {
-    for (int i = 0; i < maxAttempts; i++) {
-      var error = command.get();
-      if (error.isOK()) break;
+  /**
+   * Runs the command up to {@code maxAttempts} times and returns the last status.
+   *
+   * @throws IllegalArgumentException if {@code maxAttempts} is less than one
+   */
+  public static StatusCode tryUntilOk(int maxAttempts, Supplier<StatusCode> command) {
+    if (maxAttempts < 1) {
+      throw new IllegalArgumentException("maxAttempts must be at least 1");
     }
+
+    StatusCode status = command.get();
+    for (int attempt = 1; attempt < maxAttempts && !status.isOK(); attempt++) {
+      status = command.get();
+    }
+    return status;
   }
 }
